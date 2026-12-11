@@ -90,3 +90,60 @@ Después:   H -> [N] -> [A] -> ... -> [Z] -> null
 - `aArreglo()`: **O(n)** tiempo y **O(n)** espacio para los datos resultantes.
 - `estaVacia()`: **O(1)**; consulta el tamaño.
 - `obtenerTamanio()`: **O(1)**; devuelve el tamaño guardado.
+
+## Eliminación: cambios de referencias
+
+En cada caso se busca el nodo a eliminar recorriendo con `anterior` y `actual`.
+Los enlaces se actualizan para que el resto de la lista siga accesible.
+
+**Eliminar la cabeza:** la nueva cabeza es el nodo siguiente. Si era el único
+nodo, cabeza y cola quedan en `null`.
+
+```text
+Antes:    H -> [A] -> [B] -> [C] -> null
+Después:  H -------> [B] -> [C] -> null
+```
+
+**Eliminar un nodo intermedio:** `anterior.siguiente` pasa a apuntar al
+siguiente de `actual`.
+
+```text
+Antes:    H -> [A] -> [B] -> [C] -> null
+                 anterior actual
+Después:  H -> [A] -------> [C] -> null
+```
+
+**Eliminar la cola:** el nodo anterior pasa a ser la cola y termina en `null`.
+
+```text
+Antes:    H -> [A] -> [B] -> [C] -> null
+                        anterior actual
+Después:  H -> [A] -> [B] -> null
+                    T
+```
+
+Una lista simplemente enlazada solo apunta hacia adelante. Aunque se conozca
+`cola`, no hay una referencia directa al nodo anterior a ella; para eliminarla
+hay que recorrer desde `cabeza` hasta encontrar ese predecesor.
+
+## Complejidad de búsqueda y modificaciones
+
+- `buscar(condicion)`: **O(n)** en el peor caso, porque puede revisar todos los
+  nodos.
+- `insertarDespuesDe(condicion, dato)`: **O(n)** en el peor caso para encontrar
+  el nodo; una vez encontrado, enlazar el nuevo nodo cuesta **O(1)**.
+- `eliminar(condicion)`: **O(n)** en el peor caso para localizar el nodo y su
+  predecesor; eliminar la cabeza cuesta **O(1)**.
+
+## Comparación: lista enlazada y arreglo
+
+Complejidades para una lista simplemente enlazada que conserva referencias a
+`cabeza` y `cola`, y para un arreglo dinámico como el de JavaScript:
+
+| Operación | Lista enlazada | Arreglo |
+| --- | --- | --- |
+| Agregar al final | O(1), usando `cola` | O(1) amortizado; O(n) si debe redimensionarse |
+| Agregar al inicio | O(1), actualizando `cabeza` | O(n), hay que desplazar los elementos |
+| Acceder a la atención número k | O(n), recorrer desde `cabeza` | O(1), acceso por índice |
+| Buscar por condición | O(n), recorrido secuencial | O(n), búsqueda secuencial |
+| Eliminar la primera | O(1), mover `cabeza` | O(n), desplazar los elementos restantes |

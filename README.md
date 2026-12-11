@@ -1,23 +1,31 @@
 # Patitas-Motor
 
-Ejercicio de lista enlazada para representar las atenciones clínicas de Lola.
-Cada `Nodo` guarda una atención en `dato` y una referencia al siguiente nodo
-en `siguiente`. `ListaEnlazada` mantiene referencias a la cabeza y la cola
-para insertar al inicio y al final en tiempo constante.
+Motor de historiales clínicos veterinarios. Cada `RegistroClinico` mantiene un
+historial por mascota usando un `Map`; cada historial es una `ListaEnlazada`
+de nodos de atención. La lista admite inserción en ambos extremos, búsqueda,
+inserción después de una coincidencia, eliminación y recorrido.
 
 ## Ejecutar
 
-Requiere Node.js. Desde la raíz del proyecto, ejecuta las pruebas de la lista:
+Requiere Node.js. Desde la raíz del proyecto, genera los reportes clínicos:
+
+```bash
+node src/reporte.js
+```
+
+Para validar las operaciones de la lista:
 
 ```bash
 node pruebas/lista.js
 ```
 
-Para ver el ejercicio inicial de nodos y el historial de Lola:
+Para ver el ejercicio inicial de nodos:
 
 ```bash
 node pruebas/nodos.js
 ```
 
-Consulta [bitacora.md](./bitacora.md) para los diagramas de las inserciones y
-el análisis de complejidad de cada operación.
+El proyecto contiene `src/Nodo.js`, `src/ListaEnlazada.js` y
+`src/RegistroClinico.js`, además del reporte ejecutable en `src/reporte.js`.
+Consulta [bitacora.md](./bitacora.md) para los diagramas y la comparación de
+complejidad entre listas enlazadas y arreglos.
