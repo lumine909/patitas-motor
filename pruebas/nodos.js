@@ -1,4 +1,4 @@
-const Nodo = require("../src/Nodo.js");
+const Nodo = require("../src/estructuras/Nodo.js");
 
 const vacunacion = new Nodo({
     fecha: "02/02",

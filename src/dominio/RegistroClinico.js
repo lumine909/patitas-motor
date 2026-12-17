@@ -1,4 +1,4 @@
-const ListaEnlazada = require("./ListaEnlazada.js");
+const ListaEnlazada = require("../estructuras/ListaEnlazada.js");
 
 class RegistroClinico {
     constructor() {
@@ -28,6 +28,15 @@ class RegistroClinico {
 
     obtenerHistorial(mascota) {
         return this.historiales.get(mascota) || null;
+    }
+
+    eliminarHistorialVacio(mascota) {
+        const historial = this.historiales.get(mascota);
+        if (historial === undefined || !historial.estaVacia()) {
+            return false;
+        }
+
+        return this.historiales.delete(mascota);
     }
 
     obtenerMascotas() {
